@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>SQUISHER WORLD ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="start-screen">
+    <div class="connection-panel">
+        <h2 style="color:var(--pink); -webkit-text-stroke: 1px var(--dark); font-size: 2rem; margin-bottom: 15px;">SQUISHER</h2>
+        <input type="text" id="room-name" placeholder="NOMBRE DE SALA..." 
+               style="width:100%; padding:15px; border-radius:15px; border:3px solid var(--dark); font-weight:800; text-align:center; font-family:'Fredoka'; outline:none; margin-bottom:15px;">
+        
+        <button onclick="connectViaRoom()" class="action-btn" style="width:100%; background:var(--cyan); color:white;">VINCULAR 🔗</button>
+        
+        <div id="conn-status" style="margin-top:15px; font-size: 0.8rem; font-weight: 800;">ESTADO: DESCONECTADO</div>
+    </div>
+
+    <div id="start-btn-container" style="display:none; margin-top: 20px;">
+        <button onclick="startApp()" class="action-btn" style="background:var(--pink); color:white; padding: 20px 60px; font-size: 1.4rem;">
+            Entrar al bosque
+        </button>
+    </div>
+</div>
+
+<div id="ui" style="display:none">
+    <div style="pointer-events:auto; align-self:center;">
+        <input type="text" id="petName" placeholder="NOMBRE..." maxlength="10" 
+               style="background:white; border-radius:50px; padding:8px 20px; border:3px solid var(--dark); font-family:'Fredoka'; font-weight:800; text-align:center;">
+    </div>
+    <div id="speech-bubble">¡Hola! 😍</div>
+    <div class="buttons">
+        <button class="action-btn" onclick="sendGift()" style="background: var(--yellow)">Regalo 🎁</button>
+        <button class="action-btn" onclick="getWikiData()">Saber 🧠</button>
+        <button class="action-btn" onclick="askOracle()">¿Si/No? 🎲</button>
+        <button class="action-btn" onclick="changeColor()">Color 🎨</button>
+        <button class="action-btn" onclick="feed()">Comer 🍎</button>
+        <button class="action-btn" onclick="teleport()">TELETRANSPORTE 🌀</button>
+        <button class="action-btn" onclick="totalAnnihilation()"> Autodestrucción </button>
+        <button class="action-btn btn-love" onclick="sendHug()">Abrazo ❤️</button>
+        <button class="action-btn btn-rave" id="raveBtn" onclick="toggleRave()" style="grid-column: span 3;">RAVE 🔥</button>
+    </div>
+</div>
+
+<button id="open-gift-btn" onclick="openGift()" style="display:none; position:fixed; top:45%; left:50%; transform:translate(-50%, -50%); z-index:10000; background:var(--pink); color:white; border:5px solid var(--dark); padding:20px 40px; border-radius:50px; font-weight:900; font-size:1.3rem; box-shadow:0 10px 0 var(--dark); cursor:pointer; font-family:'Fredoka';">
+    ABRIR REGALO 🎁
+</button>
+
+<div id="gift-modal" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.8); z-index:20000; justify-content:center; align-items:center; padding:20px; backdrop-filter: blur(5px);">
+    <div class="connection-panel" style="max-width:320px;">
+        <h2 style="color:var(--pink); margin-bottom:10px;">¡MENSAJE! 🎁</h2>
+        <div id="gift-text-content" style="background:#f9f9f9; padding:20px; border-radius:15px; border:3px dashed var(--dark); margin-bottom:20px; font-weight:800; color:var(--dark); min-height:60px; display:flex; align-items:center; justify-content:center;"></div>
+        <button onclick="closeGift()" class="action-btn" style="width:100%; background:var(--cyan); color:white;">CERRAR</button>
+    </div>
+</div>
+
+<audio id="bgMusic" src="musica.mp3" loop></audio>
+
+<script src="https://unpkg.com/peerjs@1.5.2/dist/peerjs.min.js"></script>
+<script type="importmap">{ "imports": { "three": "https://unpkg.com/three@0.160.0/build/three.module.js", "three/addons/": "https://unpkg.com/three@0.160.0/examples/jsm/" } }</script>
+<script type="module" src="script.js"></script>
+</body>
+</html>

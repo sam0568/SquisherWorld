@@ -1,0 +1,265 @@
+:root {
+    --pink: #ff71ce;
+    --cyan: #01cdfe;
+    --yellow: #fffb96;
+    --grass: #91CF50;
+    --sky: #A3E4F7;
+    --dark: #2d3436;
+    --white: #ffffff;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Fredoka', sans-serif;
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    overflow: hidden;
+    /* Fondo dividido estilo Fall Guys */
+    background: linear-gradient(to bottom, var(--sky) 50%, var(--grass) 50%);
+    position: relative;
+}
+
+/* --- ANIMACIÓN DE FONDO --- */
+body::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.2) 0%, transparent 60%);
+    animation: pulseBg 8s ease-in-out infinite alternate;
+}
+
+@keyframes pulseBg {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.2); opacity: 0.8; }
+}
+
+/* --- ESCENA PRINCIPAL --- */
+.game-scene {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 25px;
+    position: relative;
+    z-index: 10;
+}
+
+/* Píldoras Superiores */
+.game-nav { display: flex; justify-content: center; }
+.pill-container { display: flex; gap: 15px; }
+.pill {
+    background: var(--white);
+    border: 4px solid var(--dark);
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 700;
+    box-shadow: 0 5px 0 var(--dark);
+    color: var(--dark);
+}
+.logo-pill { color: var(--pink); }
+
+/* --- UI TEXTO (CON VIDA) --- */
+.main-content {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.ui-text-container {
+    animation: floatUI 4s ease-in-out infinite;
+}
+
+.title {
+    font-size: clamp(4rem, 15vw, 6rem);
+    color: var(--white);
+    -webkit-text-stroke: 10px var(--dark);
+    paint-order: stroke fill;
+    line-height: 0.8;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--dark);
+    background: rgba(255,255,255,0.8);
+    padding: 5px 15px;
+    border-radius: 15px;
+    display: inline-block;
+    margin-bottom: 30px;
+}
+
+/* --- BOTÓN 3D --- */
+.play-button {
+    position: relative;
+    display: inline-block;
+    text-decoration: none;
+    transform: scale(1);
+    transition: 0.1s;
+}
+
+.btn-top {
+    display: block;
+    background: var(--yellow);
+    color: var(--dark);
+    padding: 22px 50px;
+    border-radius: 25px;
+    border: 4px solid var(--dark);
+    font-weight: 800;
+    font-size: 1.4rem;
+    position: relative;
+    z-index: 2;
+}
+
+.btn-bottom {
+    position: absolute;
+    top: 10px;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--dark);
+    border-radius: 25px;
+    z-index: 1;
+}
+
+.play-button:hover { transform: scale(1.05); }
+.play-button:active { transform: translateY(8px); }
+.play-button:active .btn-bottom { opacity: 0; }
+
+/* --- PARTÍCULAS --- */
+.particles {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.particle {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: var(--white);
+    border-radius: 50%;
+    opacity: 0.4;
+    top: -20px;
+    animation: fall linear infinite;
+}
+
+/* Variedad de partículas */
+.particle:nth-child(1) { left: 10%; animation-duration: 8s; width: 15px; }
+.particle:nth-child(2) { left: 30%; animation-duration: 12s; animation-delay: 2s; }
+.particle:nth-child(3) { left: 50%; animation-duration: 10s; animation-delay: 5s; width: 8px; }
+.particle:nth-child(4) { left: 70%; animation-duration: 15s; }
+.particle:nth-child(5) { left: 90%; animation-duration: 9s; animation-delay: 1s; }
+.particle:nth-child(6) { left: 20%; animation-duration: 14s; width: 20px; opacity: 0.2; }
+.particle:nth-child(7) { left: 80%; animation-duration: 11s; animation-delay: 3s; }
+.particle:nth-child(8) { left: 45%; animation-duration: 13s; animation-delay: 7s; }
+
+@keyframes fall {
+    to { transform: translateY(110vh) translateX(50px); }
+}
+
+@keyframes floatUI {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+/* --- FOOTER --- */
+.game-footer { display: flex; justify-content: center; padding-bottom: 10px; }
+.badge {
+    background: var(--cyan);
+    color: var(--white);
+    border: 4px solid var(--dark);
+    padding: 10px 20px;
+    border-radius: 15px;
+    font-weight: 700;
+    box-shadow: 0 4px 0 var(--dark);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .title { font-size: 3.5rem; -webkit-text-stroke: 6px var(--dark); }
+    .btn-top { padding: 18px 30px; font-size: 1rem; }
+}
+
+.buttons {
+    position: relative;
+    z-index: 5; /* Menor que el botón de abrir regalo */
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    width: 100%;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+#ui {
+    pointer-events: none; /* Esto evita que el div transparente tape los clics */
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+}
+
+#ui * {
+    pointer-events: auto; /* Solo los elementos internos (botones) reciben clics */
+}
+
+/* Botón de abrir regalo - Blindado contra errores de clic */
+#open-gift-btn {
+    display: none;
+    position: fixed;
+    top: 40%; /* Lo subimos al medio de la pantalla */
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10000 !important; /* El número más alto posible */
+    background: #ff71ce;
+    color: white;
+    border: 5px solid #2d3436;
+    padding: 25px 45px;
+    border-radius: 60px;
+    font-weight: 900;
+    font-size: 1.5rem;
+    cursor: pointer;
+    box-shadow: 0 10px 0 #2d3436;
+    pointer-events: auto !important; /* Obliga a recibir el clic */
+    font-family: 'Fredoka', sans-serif;
+}
+
+#open-gift-btn:active {
+    transform: translate(-50%, -45%);
+    box-shadow: 0 4px 0 #2d3436;
+}
+
+/* Limpieza de la UI para que no estorbe */
+#ui {
+    pointer-events: none; /* La capa contenedora no bloquea el clic al mundo 3D */
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 20px;
+    z-index: 50;
+}
+
+/* Los elementos dentro de UI sí deben recibir clics */
+#ui input, #ui .buttons, #ui .action-btn {
+    pointer-events: auto;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
